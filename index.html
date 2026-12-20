@@ -220,7 +220,7 @@ i.sh[data-m=Peaceful]{background:#3f9a72;border-radius:2px}
 @media(max-width:820px){.picker .elfi.x1{left:auto;right:6px;top:6px;bottom:auto}}
 
 /* 20 Dec pm: decades legend inside the chart, mood-coloured counts */
-.erabox{display:flex;flex-direction:column}.erabox svg{flex:1;min-height:0;height:auto}
+.erabox{display:flex;flex-direction:column}.erabox>svg{flex:1;min-height:0;height:auto}
 .ekey{margin:6px 6px 2px;justify-content:center}
 .ekey i.cov{width:10px;height:13px;border-radius:2px;background:#1d2f5a;border-bottom:4px solid #3d7fc4}
 b.mc{font-weight:800}
@@ -228,6 +228,21 @@ b.mc{font-weight:800}
 /* byline */
 .hero-card .byline{font-size:14px;line-height:1.5;color:#6b5a50;margin:-4px 0 14px}
 .tx-overlay .hero-card .byline{color:#f3e6dc}
+
+/* 20 Dec Sirui round */
+.erabox .mkey{margin:6px 6px 2px;justify-content:center}
+.play.on{box-shadow:0 0 0 3px #fff6ef,0 0 0 6px var(--pc,#1db954),0 0 16px 6px rgba(242,193,78,.85);animation:pglow 1.6s ease-in-out infinite}
+@keyframes pglow{50%{box-shadow:0 0 0 3px #fff6ef,0 0 0 6px var(--pc,#1db954),0 0 26px 10px rgba(242,193,78,.55)}}
+@media (prefers-reduced-motion:reduce){.play.on{animation:none}}
+.player .pslot,.player .pslot iframe{width:100%;height:80px;border:0;border-radius:10px;display:block}
+#era g.dec{transition:none}
+@media(max-width:820px){
+ .scat .sticky{height:68vh;z-index:1}
+ .scat .step{position:relative;z-index:3;min-height:72vh;align-items:flex-end}
+ .scat .step>div{opacity:1;background:rgba(255,250,245,.96);box-shadow:0 8px 24px rgba(40,20,10,.25)}
+ .wcs .step{min-height:16vh}
+}
+.sticky .key svg.kstar{width:16px;height:16px;display:inline-block;flex:none}
 </style></head>
 <body class="tx-box">
 <header class="art hero-art" style="--pos:66% 50%;--posm:74% 50%">
@@ -257,15 +272,14 @@ b.mc{font-weight:800}
 </section>
 
 <section class="band"><div class="wrap">
-<div class="scrolly">
-<div class="sticky paper"><svg id="scatter" role="img" aria-label="Scatter of 80 Christmas soul songs over the spread of 5,058 R&amp;B songs, valence across, energy up"></svg></div>
+<div class="scrolly scat">
+<div class="sticky paper erabox"><svg id="scatter" role="img" aria-label="Scatter of 80 Christmas soul songs over the spread of 5,058 R&amp;B songs, valence across, energy up"></svg><div class="key mkey"><span><i style="background:#e0a100"></i>Merry</span><span><i style="background:#d94550"></i>Restless</span><span><i style="background:#3d7fc4"></i>Blue</span><span><i style="background:#3f9a72"></i>Peaceful</span><span><i class="sq"></i>R&amp;B songs, darker where more sit</span><span><svg class="kstar" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11L3.2-3.4 11-3.4 4.8 1.6 7 9.5 0 4.8-7 9.5-4.8 1.6-11-3.4-3.2-3.4Z" fill="#3d7fc4" stroke="#2b1d16" stroke-width="1"/></svg>The Christmas Song, Nat King Cole (1961)</span></div></div>
 <div>
 <div class="step" data-s="rb"><div><p>In the dataset, nearly half or 46% of the 5,058 R&amp;B songs land in Merry for their positive and lively sounds.</p></div></div>
 <div class="step" data-s="all"><div><p>In contrast, only 30% of the 80 Christmas soul songs were identified as Merry, and were also found to be spread nearer to the 0.5 energy line.</p></div></div>
 <div class="step" data-s="Blue"><div><p>29% of the Christmas songs were scored as being Blue for their low valence and energy, as compared with 19% of R&amp;B songs. Nat King Cole's The Christmas Song<button class="play" data-id="3Ko8zjBg7VtcPTVnd5awJM" aria-label="Play The Christmas Song by Nat King Cole"></button> sits near the bottom left, with a weak energy score of just 0.07.</p></div></div>
 <div class="step" data-s="all2"><div><p>Hover or tap any song to see its title, artist and mood scores.</p></div></div>
 </div></div>
-<div class="key mkey"><span><i style="background:#e0a100"></i>Merry</span><span><i style="background:#d94550"></i>Restless</span><span><i style="background:#3d7fc4"></i>Blue</span><span><i style="background:#3f9a72"></i>Peaceful</span><span><i class="sq"></i>R&amp;B songs, darker where more sit</span><span><svg class="kstar" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11L3.2-3.4 11-3.4 4.8 1.6 7 9.5 0 4.8-7 9.5-4.8 1.6-11-3.4-3.2-3.4Z" fill="#3d7fc4" stroke="#2b1d16" stroke-width="1"/></svg>The Christmas Song, Nat King Cole (1961)</span></div>
 </div></section>
 
 <section class="band pud"><div class="wrap">
@@ -362,7 +376,7 @@ b.mc{font-weight:800}
 <p>Thank you also to the Data Visualization Society for the mentorship programme, to TidyTuesday for the dataset, and to Google Flow and Claude for help with the illustrations and the code.</p>
 </div></footer>
 <div class="tip" id="tip"></div>
-<div class="player" id="player" hidden><button class="pclose" id="pclose" aria-label="Close player">×</button><iframe id="pframe" title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+<div class="player" id="player" hidden><button class="pclose" id="pclose" aria-label="Close player">×</button><div class="pslot"><div id="pslot"></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script>
@@ -376,9 +390,22 @@ const HEX={Merry:'#e0a100',Tense:'#d94550',Blue:'#3d7fc4',Peaceful:'#3f9a72'};
 const RUS={Merry:'excitement',Tense:'distress',Blue:'depression',Peaceful:'contentment'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tip=document.getElementById('tip');
-const player=document.getElementById('player'),pframe=document.getElementById('pframe');
-function play(id){if(!id)return;pframe.src=`https://open.spotify.com/embed/track/${encodeURIComponent(id)}?utm_source=generator`;player.hidden=false;}
-document.getElementById('pclose').addEventListener('click',()=>{player.hidden=true;pframe.removeAttribute('src')});
+const player=document.getElementById('player');
+let SPC=null,spWant=null,spTry=0;
+window.onSpotifyIframeApiReady=API=>{API.createController(document.getElementById('pslot'),{width:'100%',height:80,uri:'spotify:track:3Ko8zjBg7VtcPTVnd5awJM'},c=>{SPC=c;
+  c.addListener('playback_update',e=>{const d=e&&e.data;if(d&&!d.isPaused&&spWant&&(!d.playingURI||d.playingURI.endsWith(spWant)))spWant=null;});
+  if(spWant)spGo(spWant);});};
+function spGo(id){spWant=id;SPC.loadUri('spotify:track:'+id);spTry=0;
+  const kick=()=>{if(spWant!==id||spTry++>8)return;SPC.play();setTimeout(kick,350);};setTimeout(kick,120);}
+function fallback(id){const sl=document.getElementById('pslot');sl.innerHTML=`<iframe title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" src="https://open.spotify.com/embed/track/${encodeURIComponent(id)}?utm_source=generator"></iframe>`;}
+function play(id){if(!id)return;player.hidden=false;
+  document.querySelectorAll('button.play.on').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll(`button.play[data-id="${CSS.escape(id)}"]`).forEach(x=>x.classList.add('on'));
+  if(SPC)spGo(id);else if(window.__spFail)fallback(id);else spWant=id;}
+{const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;
+ sc.onerror=()=>{window.__spFail=1;if(spWant)fallback(spWant)};document.head.appendChild(sc);
+ setTimeout(()=>{if(!SPC){window.__spFail=1;if(spWant)fallback(spWant)}},8000);}
+document.getElementById('pclose').addEventListener('click',()=>{player.hidden=true;spWant=null;if(SPC)SPC.pause();else document.getElementById('pslot').innerHTML='';document.querySelectorAll('button.play.on').forEach(x=>x.classList.remove('on'));});
 document.addEventListener('click',e=>{const b=e.target.closest('button.play');if(b)play(b.dataset.id)});
 const PB=(id,label)=>`<button class="play" data-id="${esc(id)}" aria-label="Play ${esc(label)}"></button>`;
 const showTip=(ev,d)=>{tip.innerHTML=`<b>${esc(d.t)}</b><br>${esc(d.a)} · ${esc(d.r)}<br>${NAME[d.m]} · valence ${d.v.toFixed(2)} · energy ${d.e.toFixed(2)}<br>lyric tone ${d.l==null?'not found':d.l.toFixed(2)}<br><i>Click to play</i>`;tip.style.opacity=1;tip.style.left=Math.min(ev.clientX+14,innerWidth-260)+'px';tip.style.top=(ev.clientY+14)+'px'};
@@ -428,7 +455,7 @@ function apply(){
   const s=d3.select('#scatter');
   const lab=state==='rb'?'Showing: 5,058 R&B songs':state==='all'||state==='all2'?'Showing: all 80 Christmas soul songs':`Showing: ${NAME[state]} Christmas songs (${RUS[state]})`;
   s.select('#showing').text(lab).attr('fill',C[state]||'var(--ink)');
-  s.selectAll('.s').transition().duration(400).attr('opacity',d=>state==='rb'?0:(state==='all'||state==='all2')?1:(d.m===state?1:.15));
+  s.selectAll('.s').transition().duration(400).attr('opacity',function(d){return this.classList.contains('nk')?1:state==='rb'?0:(state==='all'||state==='all2')?1:(d.m===state?1:.15)});
 }
 chart(document.getElementById('scatter'),{});
 chart(document.getElementById('rscatter'),{hl:'Tense'});
@@ -481,7 +508,7 @@ const DEC=[[1940,1959,'1940s and 50s'],[1960,1969,'1960s'],[1970,1979,'1970s'],[
 const decOf=y=>DEC.findIndex(([a,b])=>y>=a&&y<=b);
 D.songs.forEach(d=>d.dec=decOf(d.r));
 const byDec=DEC.map((_,i)=>D.songs.filter(d=>d.dec===i).sort((a,b)=>M.indexOf(a.m)-M.indexOf(b.m)));
-let eraAt=-1;
+let eraAt=0,eraP=0;const ERA=[];
 const MCOL={Merry:'#e0a100',Restless:'#d94550',Blue:'#3d7fc4',Peaceful:'#3f9a72'};
 const MC=t=>t.replace(/came out Merry/,'came out <b class="mc" style="color:'+MCOL.Merry+'">Merry</b>').replace(/(6) of its 8 songs came out/,'<b class="mc" style="color:'+MCOL.Merry+'">$1</b> of its 8 songs came out')
   .replace(/Restless takes over (7)/,'<b class="mc" style="color:'+MCOL.Restless+'">Restless</b> takes over <b class="mc" style="color:'+MCOL.Restless+'">$1</b>')
@@ -506,16 +533,16 @@ function drawEra(){
   const unit=(H-ax-64)/maxN;
   svg.append('line').attr('x1',pad).attr('x2',W-pad).attr('y1',ax).attr('y2',ax).attr('stroke','var(--ink)').attr('stroke-width',2);
   DEC.forEach(([a,b,lab],i)=>{
-    const cx=pad+cw*i+cw/2,on=i<=eraAt,cur=i===eraAt;
-    const g=svg.append('g').attr('opacity',eraAt<0?.25:on?1:.18).style('transition','opacity .5s');
-    g.append('text').attr('x',cx).attr('y',ax+16).attr('text-anchor','middle').attr('font-size',Math.min(13,cw/5.5)).attr('font-weight',cur?700:400).attr('fill','var(--ink)').text(lab.replace(' and ','/'));
+    const cx=pad+cw*i+cw/2;const E={rects:[],cards:[],cx,piv:ax-6,y0:ax+24};ERA[i]=E;
+    const g=svg.append('g').attr('class','dec');E.g=g;
+    g.append('text').attr('x',cx).attr('y',ax+16).attr('text-anchor','middle').attr('font-size',Math.min(13,cw/5.5)).attr('fill','var(--ink)').text(lab.replace(' and ','/'));E.lab=g.select('text:last-of-type');
     let yy=ax+24;const bw=Math.min(cw*.55,46);
-    M.forEach(q=>{const k=byDec[i].filter(d=>d.m===q).length;if(!k)return;const h=k*unit*(on?1:0);
-      g.append('rect').attr('x',cx-bw/2).attr('y',yy).attr('width',bw).attr('height',h).attr('fill',C[q]).style('transition','height .8s');yy+=h;});
-    if(on)g.append('text').attr('x',cx).attr('y',yy+15).attr('text-anchor','middle').attr('font-size',13).attr('font-weight',700).attr('fill','var(--ink)').text(byDec[i].length);
+    M.forEach(q=>{const k=byDec[i].filter(d=>d.m===q).length;if(!k)return;
+      E.rects.push({el:g.append('rect').attr('x',cx-bw/2).attr('width',bw).attr('fill',C[q]),h:k*unit});});
+    E.cnt=g.append('text').attr('x',cx).attr('text-anchor','middle').attr('font-size',13).attr('font-weight',700).attr('fill','var(--ink)').text(byDec[i].length);
     const ss=byDec[i],k=ss.length,card=Math.max(14,Math.min(cw*.34,34)),R=Math.min(ax-card-16,cw*1.3),spread=Math.min(10+k*6,2*Math.asin(Math.min(1,(cw*.5-card*.6)/R))*180/Math.PI);
     ss.forEach((d,j)=>{const ang=k===1?0:-spread/2+spread*j/(k-1);const piv=ax-6;
-      const cg=g.append('g').attr('transform',`translate(${cx},${piv}) rotate(${on?ang:0})`).style('transition','transform .8s');
+      const cg=g.append('g');E.cards.push({cg,ang});
       const c2=cg.append('g').attr('transform',`translate(${-card/2},${-R})`);
       c2.append('circle').attr('cx',card*.78).attr('cy',card/2).attr('r',card*.46).attr('fill','#111').attr('stroke','#444').attr('stroke-width',.6);
       const sl=c2.append('g').attr('transform',`scale(${card})`);
@@ -527,9 +554,22 @@ function drawEra(){
       c2.append('circle').attr('cx',-99).attr('cy',-99).attr('r',0).attr('fill','rgba(255,255,255,.9)');
       c2.on('pointerenter pointermove',ev=>showTip(ev,d)).on('pointerleave',hideTip).on('click',()=>play(d.id));});
   });
+  updEra();
 }
 const roEra=new ResizeObserver(drawEra);roEra.observe(eraSvg);
-steps(eraSvg.closest('.scrolly'),el=>{eraAt=el?+el.dataset.d:-1;drawEra();});
+function updEra(){const cur=Math.round(eraP);ERA.forEach((E,i)=>{if(!E)return;const t=i===0?1:Math.max(0,Math.min(1,eraP-i+1));
+  E.g.attr('opacity',.16+.84*t).style('filter',t<1?`grayscale(${1-t})`:null);
+  let yy=E.y0;E.rects.forEach(r=>{const h=r.h*t;r.el.attr('y',yy).attr('height',h);yy+=h;});
+  E.cnt.attr('y',yy+15).attr('opacity',t);E.lab.attr('font-weight',i===cur?700:400);
+  E.cards.forEach(c=>c.cg.attr('transform',`translate(${E.cx},${E.piv}) rotate(${c.ang*t})`));});}
+function eraProgress(){const box=eraSvg.closest('.scrolly'),st=[...box.querySelectorAll('.step')],sticky=box.querySelector('.sticky');
+  const top=narrow.matches?Math.max(0,sticky.getBoundingClientRect().bottom):0,line=(top+innerHeight)/2;
+  const c=st.map(el=>{const r=(el.firstElementChild||el).getBoundingClientRect();return (r.top+r.bottom)/2});
+  let p=0;if(line>=c[c.length-1])p=c.length-1;else for(let i=0;i<c.length-1;i++)if(line>=c[i]&&line<c[i+1]){p=i+(line-c[i])/Math.max(1,c[i+1]-c[i]);break;}
+  if(Math.abs(p-eraP)>.002){eraP=p;updEra();}}
+let eraRaf=0;const eraScroll=()=>{if(!eraRaf)eraRaf=requestAnimationFrame(()=>{eraRaf=0;eraProgress()})};
+addEventListener('scroll',eraScroll,{passive:true});addEventListener('resize',eraScroll);
+steps(eraSvg.closest('.scrolly'),()=>{});
 
 /* ---------- voices ---------- */
 const head=(cx,hair)=>`<circle cx="${cx}" cy="34" r="15" fill="currentColor"/>${hair?`<path d="M${cx-17} 36 Q${cx-19} 14 ${cx} 16 Q${cx+19} 14 ${cx+17} 36 L${cx+19} 54 L${cx-19} 54 Z" fill="currentColor"/>`:''}<path d="M${cx-26} 84 Q${cx-26} 54 ${cx} 54 Q${cx+26} 54 ${cx+26} 84 Z" fill="currentColor"/>`;
@@ -594,7 +634,7 @@ const buildWC=()=>{
 (document.fonts?document.fonts.ready:Promise.resolve()).then(buildWC);
 steps(wc.closest('.scrolly'),el=>{wcState=el?el.dataset.w:'';wcApply();});
 pickSteps();
-document.querySelectorAll('button.play').forEach(b=>{const d=D.songs.find(x=>x.id===b.dataset.id);if(d)b.style.background=C[d.m];});
+document.querySelectorAll('button.play').forEach(b=>{const d=D.songs.find(x=>x.id===b.dataset.id);if(d){b.style.background=C[d.m];b.style.setProperty('--pc',C[d.m]);}});
 
 /* ---------- pudding: one piece per song ---------- */
 {const G={"L": [[609, 763], [941, 909], [909, 1021], [704, 1101], [817, 931], [776, 711], [954, 778], [662, 1098], [986, 833], [913, 705], [605, 996], [725, 961], [862, 936], [629, 817], [828, 798], [690, 744], [946, 1072], [841, 687], [785, 901], [729, 761], [769, 808], [992, 915], [660, 863], [681, 691], [693, 1022], [764, 1100], [1004, 988], [677, 791], [743, 1065], [853, 852], [881, 812], [622, 898], [811, 867], [907, 770], [624, 1086], [814, 983], [594, 941], [828, 1037], [739, 1011], [664, 925], [796, 750], [652, 989], [934, 818], [856, 747], [716, 912], [947, 968], [941, 866], [663, 1058], [972, 1027], [809, 1103], [870, 1076], [1008, 799], [854, 893], [957, 696], [728, 857], [1036, 1072], [647, 732], [790, 1017], [906, 973], [624, 695], [901, 863], [773, 972], [710, 818], [1027, 947], [732, 708], [867, 1022], [971, 734], [793, 1059], [786, 666], [604, 1049], [878, 664], [772, 855], [901, 916], [995, 1078], [609, 859], [1014, 864], [1029, 1030], [898, 1106], [856, 978], [757, 929]], "R": [[2016, 794], [1804, 914], [1909, 1090], [1791, 1072], [1884, 1028], [1978, 875], [1740, 928], [2011, 977], [1853, 840], [2091, 1023], [1748, 1004], [2043, 1027], [1705, 975], [2041, 885], [1848, 992], [1699, 908], [2018, 848], [2082, 1143], [2030, 1127], [1832, 1066], [1710, 1071], [1968, 993], [2081, 1097], [1825, 1103], [2088, 772], [2052, 962], [2065, 852], [2043, 1063], [1739, 855], [1906, 827], [1939, 906], [1853, 956], [1858, 886], [1919, 871], [1726, 1037], [2088, 886], [1890, 910], [1677, 1008], [1986, 1138], [1944, 1054], [1913, 941], [1956, 1096], [1950, 961], [1810, 820], [1770, 1038], [1907, 980], [1933, 1011], [1963, 815], [2101, 959], [1815, 957], [1773, 882], [2061, 806], [1777, 844], [1762, 1102], [1787, 1005], [1881, 1133], [2001, 1079], [2102, 1063], [1844, 1030], [2022, 933], [1923, 1138], [2004, 1023], [1983, 945], [1677, 1091], [1868, 1073], [1673, 1050], [1994, 910], [1779, 956], [1820, 873], [2117, 1097], [1841, 921], [2098, 835], [1872, 806], [2119, 1143], [2062, 919], [1698, 852], [1740, 966], [1807, 1035], [1948, 850], [1680, 940]]},pud=document.getElementById('pud');
