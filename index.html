@@ -218,6 +218,12 @@ i.sh[data-m=Peaceful]{background:#3f9a72;border-radius:2px}
 /* 20 Dec: picker elf off the heading on wide screens */
 .picker .elfi.x1{top:auto;bottom:14px;left:2%}
 @media(max-width:820px){.picker .elfi.x1{left:auto;right:6px;top:6px;bottom:auto}}
+
+/* 20 Dec pm: decades legend inside the chart, mood-coloured counts */
+.erabox{display:flex;flex-direction:column}.erabox svg{flex:1;min-height:0;height:auto}
+.ekey{margin:6px 6px 2px;justify-content:center}
+.ekey i.cov{width:10px;height:13px;border-radius:2px;background:#1d2f5a;border-bottom:4px solid #3d7fc4}
+b.mc{font-weight:800}
 </style></head>
 <body class="tx-box">
 <header class="art hero-art" style="--pos:66% 50%;--posm:74% 50%">
@@ -273,7 +279,7 @@ i.sh[data-m=Peaceful]{background:#3f9a72;border-radius:2px}
 
 <section class="band"><div class="wrap">
 <div class="scrolly">
-<div class="sticky paper"><svg id="era" role="img" aria-label="Timeline by decade: a fan of song cards above each decade and a bar hanging below it, split by mood"></svg></div>
+<div class="sticky paper erabox"><svg id="era" role="img" aria-label="Timeline by decade: a fan of song cards above each decade and a bar hanging below it, split by mood"></svg><div class="key ekey"><span><i style="background:#e0a100"></i>Merry</span><span><i style="background:#d94550"></i>Restless</span><span><i style="background:#3d7fc4"></i>Blue</span><span><i style="background:#3f9a72"></i>Peaceful</span><span><i class="cov"></i>Each card is a song, coloured by its mood</span></div></div>
 <div id="erasteps"></div>
 </div>
 </div></section>
@@ -471,6 +477,10 @@ const decOf=y=>DEC.findIndex(([a,b])=>y>=a&&y<=b);
 D.songs.forEach(d=>d.dec=decOf(d.r));
 const byDec=DEC.map((_,i)=>D.songs.filter(d=>d.dec===i).sort((a,b)=>M.indexOf(a.m)-M.indexOf(b.m)));
 let eraAt=-1;
+const MCOL={Merry:'#e0a100',Restless:'#d94550',Blue:'#3d7fc4',Peaceful:'#3f9a72'};
+const MC=t=>t.replace(/came out Merry/,'came out <b class="mc" style="color:'+MCOL.Merry+'">Merry</b>').replace(/(6) of its 8 songs came out/,'<b class="mc" style="color:'+MCOL.Merry+'">$1</b> of its 8 songs came out')
+  .replace(/Restless takes over (7)/,'<b class="mc" style="color:'+MCOL.Restless+'">Restless</b> takes over <b class="mc" style="color:'+MCOL.Restless+'">$1</b>')
+  .replace(/\b(\d+) (Merry|Restless|Blue|Peaceful)\b/g,(x,n,q)=>'<b class="mc" style="color:'+MCOL[q]+'">'+n+' '+q+'</b>');
 document.getElementById('erasteps').innerHTML=DEC.map(([a,b,lab],i)=>{const ss=byDec[i],c={};ss.forEach(d=>c[d.m]=(c[d.m]||0)+1);
   const blues=ss.filter(d=>d.m==='Blue').sort((p,q)=>p.e-q.e);
   const FACT=['',"Nat King Cole's The Christmas Song was re-recorded in stereo in 1961, and it happens to be the quietest song of this era too.",
@@ -482,7 +492,7 @@ document.getElementById('erasteps').innerHTML=DEC.map(([a,b,lab],i)=>{const ss=b
   const PID=['','3Ko8zjBg7VtcPTVnd5awJM','41U86awdgg7CKQUA4twR68','6U8TcYGLSinKxjtfPcCPrh','0bYg9bo50gSsH3LtXe2SQn','1U1VsioVGJkXUckkgOy7XK','3E1DLz9jCFpvtQp9u9kKnH'];
   const CAP=["There were 5 songs released between 1940s and 50s: 1 Merry, 2 Blue, 2 Peaceful. The quietest Blue song here is Santa Baby by Eartha Kitt.", "The 1960s brought the biggest crop yet, with 15 songs: 4 Merry, 2 Restless, 5 Blue and 4 Peaceful. Nat King Cole's The Christmas Song was re-recorded in stereo in 1961, and it happens to be the quietest song of this era too.", "Things perked up in the 1970s, when 6 of its 8 songs came out Merry, with 1 Restless and 1 Blue. Who Took The Merry Out Of Christmas by The Staple Singers asks where the cheer went, yet it scores Merry for mood and has the warmest lyrics of the decade.", "Only 3 songs come from the 1980s, 1 Blue and 2 Peaceful. The O'Jays sing that Christmas ain't Christmas without the one you love, a song about missing someone, and its musical score is Peaceful.", "By the 1990s, the count climbs back up to 15 songs: 6 Merry, 2 Restless, 5 Blue and 2 Peaceful. Our #1 Christmas song of all time, Mariah Carey's All I Want for Christmas Is You, lands in Restless: fast and busy, but not bright enough in sound to count as Merry. It's no wonder she's always eager to break free come end October!", "The 2000s tilt the other way, as Restless takes over 7 of its 15 songs, alongside 5 Blue, 2 Merry and 1 Peaceful. One of them, B.B. King's Merry Christmas Baby, has the warmest lyrics of the decade.", "And in the 2010s, the latest decade in our dataset, 19 songs split almost evenly: 5 Merry, 6 Restless, 4 Blue and 4 Peaceful. Jessie J's Man With The Bag sounds Merry, yet its lyrics are the most neutral of the decade."];
   const ex=PB(i===0?blues[0].id:PID[i],'this song');
-  return `<div class="step" data-d="${i}"><div><p>${CAP[i]}${ex}</p></div></div>`}).join('');
+  return `<div class="step" data-d="${i}"><div><p>${MC(CAP[i])}${ex}</p></div></div>`}).join('');
 const eraSvg=document.getElementById('era');
 function drawEra(){
   const W=eraSvg.clientWidth,H=eraSvg.clientHeight;if(!W)return;
@@ -558,10 +568,11 @@ function layout(words,shape,cls,col,lo,hi){
   return out.map(o=>`<text class="${cls}" x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" font-size="${o.size}" font-weight="700" fill="${typeof col==='function'?col(o.y):col}" opacity="0" data-o="${o.fade?.45:1}" data-y="${o.y.toFixed(0)}">${esc(o.w)}</text>`).join('');
 }
 let wcState='';
+let wcMax=-1;
 function wcApply(){
-  const k=['blue','beam','red'].indexOf(wcState);
-  wc.querySelectorAll('text.bw').forEach(t=>{t.style.transitionDelay=k>=0?((t.dataset.y-200)*1.4)+'ms':'0ms';t.setAttribute('opacity',k>=0?t.dataset.o:0)});
-  const m=wc.querySelector('#mid');if(m)m.setAttribute('opacity',k>=1?1:0);
+  wcMax=Math.max(wcMax,['blue','beam','red'].indexOf(wcState));const k=wcMax;
+  const m=wc.querySelector('#mid');if(m)m.setAttribute('opacity',k>=0?1:0);
+  wc.querySelectorAll('text.bw').forEach(t=>{t.style.transitionDelay=k>=1?((t.dataset.y-200)*1.4)+'ms':'0ms';t.setAttribute('opacity',k>=1?t.dataset.o:0)});
   wc.querySelectorAll('text.rw').forEach(t=>{t.style.transitionDelay=k>=2?((t.dataset.y-90)*1.4)+'ms':'0ms';t.setAttribute('opacity',k>=2?t.dataset.o:0)});
   wc.querySelectorAll('.ghost').forEach(g=>g.setAttribute('opacity',(g.dataset.k<=k)?1:.35));
 }
@@ -569,7 +580,7 @@ const bstripe=y=>Math.floor((y-250)/70)%2?'#24507f':'#3d7fc4';
 const tstripe=y=>y<250?'#a87400':y<408?'#c98a00':'#a87400';
 const buildWC=()=>{
   wc.innerHTML=`<rect width="1000" height="700" fill="#fbf3eb"/>
-  <g class="ghost" data-k="0" opacity=".35" style="transition:opacity .8s"><circle cx="250" cy="450" r="200" fill="#3d7fc4" fill-opacity=".1" stroke="#3d7fc4" stroke-opacity=".35" stroke-width="3"/><rect x="216" y="226" width="68" height="30" rx="5" fill="#c9a24a"/><circle cx="250" cy="214" r="13" fill="none" stroke="#c9a24a" stroke-width="5"/></g>
+  <g class="ghost" data-k="1" opacity=".35" style="transition:opacity .8s"><circle cx="250" cy="450" r="200" fill="#3d7fc4" fill-opacity=".1" stroke="#3d7fc4" stroke-opacity=".35" stroke-width="3"/><rect x="216" y="226" width="68" height="30" rx="5" fill="#c9a24a"/><circle cx="250" cy="214" r="13" fill="none" stroke="#c9a24a" stroke-width="5"/></g>
   <g class="ghost" data-k="2" opacity=".35" style="transition:opacity .8s"><path d="${TREE}" fill="#2f6b4f" fill-opacity=".12" stroke="#2f6b4f" stroke-opacity=".4" stroke-width="3"/><rect x="745" y="596" width="50" height="58" fill="#7a4a2a" opacity=".5"/><path d="M770 52l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#e0a100"/></g>
   <g id="mid" opacity="0" style="transition:opacity 1s" text-anchor="middle" fill="#2b1d16"><text x="500" y="40" font-size="23" font-weight="700">Word clouds of lyrics found in Blue songs (left)</text><text x="500" y="70" font-size="23" font-weight="700">and Merry songs (right), revealed parallels in positive tone.</text></g>`
   +layout(D.wb,bauble,'bw',bstripe,11,32)+layout(D.wm,tree,'rw',tstripe,11,32);
