@@ -244,6 +244,11 @@ b.mc{font-weight:800}
  .wcs .step{min-height:16vh}
 }
 .sticky .key svg.kstar{width:16px;height:16px;display:inline-block;flex:none}
+/* 23 Dec: more room between floating boxes on phones */
+@media(max-width:820px){.scat .step{min-height:118vh}.scat .step:last-child{min-height:90vh}}
+
+/* 23 Dec pm: phone timeline shorter, legend right under the bars */
+@media(max-width:820px){.scat .sticky.eraph{height:auto}.eraph>svg#era{flex:none;height:min(46vh,400px)}}
 </style></head>
 <body class="tx-box">
 <header class="art hero-art" style="--pos:66% 50%;--posm:74% 50%">
@@ -299,7 +304,7 @@ b.mc{font-weight:800}
 
 <section class="band"><div class="wrap">
 <div class="scrolly scat">
-<div class="sticky paper erabox"><svg id="era" role="img" aria-label="Timeline by decade: a fan of song cards above each decade and a bar hanging below it, split by mood"></svg><div class="key ekey"><span><i style="background:#e0a100"></i>Merry</span><span><i style="background:#d94550"></i>Restless</span><span><i style="background:#3d7fc4"></i>Blue</span><span><i style="background:#3f9a72"></i>Peaceful</span><span><i class="cov"></i>Each card is a song, coloured by its mood</span></div></div>
+<div class="sticky paper erabox eraph"><svg id="era" role="img" aria-label="Timeline by decade: a fan of song cards above each decade and a bar hanging below it, split by mood"></svg><div class="key ekey"><span><i style="background:#e0a100"></i>Merry</span><span><i style="background:#d94550"></i>Restless</span><span><i style="background:#3d7fc4"></i>Blue</span><span><i style="background:#3f9a72"></i>Peaceful</span><span><i class="cov"></i>Each card is a song, coloured by its mood</span></div></div>
 <div id="erasteps"></div>
 </div>
 </div></section>
@@ -420,13 +425,14 @@ function chart(svgEl,opt){
     const W=svgEl.clientWidth,H=svgEl.clientHeight||W;if(!W)return;
     const m=opt.small?{t:8,r:8,b:8,l:8}:{t:16,r:12,b:44,l:46};
     const s=Math.min(W-m.l-m.r,H-m.t-m.b);
-    const x=d3.scaleLinear([0,1],[m.l,m.l+s]),y=d3.scaleLinear([0,1],[m.t+s,m.t]);
+    const sy=(!opt.small&&!opt.hl&&matchMedia('(max-width:820px)').matches)?Math.max(s,Math.min(H-m.t-m.b,s*1.45)):s;
+    const x=d3.scaleLinear([0,1],[m.l,m.l+s]),y=d3.scaleLinear([0,1],[m.t+sy,m.t]);
     svg.selectAll('*').remove();
     const g=svg.append('g');
-    const G=D.grid.length,cw=s/G;
-    if(!opt.small)[['Merry',.5,1],['Tense',0,1],['Blue',0,.5],['Peaceful',.5,.5]].forEach(([q,a,b])=>g.append('rect').attr('x',x(a)).attr('y',y(b)).attr('width',s/2).attr('height',s/2).attr('fill',C[q]).attr('opacity',.13));
+    const G=D.grid.length,cw=s/G,chh=sy/G;
+    if(!opt.small)[['Merry',.5,1],['Tense',0,1],['Blue',0,.5],['Peaceful',.5,.5]].forEach(([q,a,b])=>g.append('rect').attr('x',x(a)).attr('y',y(b)).attr('width',s/2).attr('height',sy/2).attr('fill',C[q]).attr('opacity',.13));
     if(!opt.small){
-      D.grid.forEach((r,j)=>r.forEach((c,i)=>{if(!c)return;g.append('rect').attr('x',x(i/G)).attr('y',y((j+1)/G)).attr('width',cw+.5).attr('height',cw+.5).attr('fill','var(--cell)').attr('class','cell').attr('opacity',.06+.5*Math.sqrt(c/gmax))}));
+      D.grid.forEach((r,j)=>r.forEach((c,i)=>{if(!c)return;g.append('rect').attr('x',x(i/G)).attr('y',y((j+1)/G)).attr('width',cw+.5).attr('height',chh+.5).attr('fill','var(--cell)').attr('class','cell').attr('opacity',.06+.5*Math.sqrt(c/gmax))}));
     }
     const line=opt.small?'rgba(255,246,239,.5)':'var(--mute)';
     g.append('line').attr('x1',x(.5)).attr('x2',x(.5)).attr('y1',y(0)).attr('y2',y(1)).attr('stroke',line).attr('stroke-dasharray','4 4');
@@ -530,7 +536,8 @@ const eraSvg=document.getElementById('era');
 function drawEra(){
   const W=eraSvg.clientWidth,H=eraSvg.clientHeight;if(!W)return;
   const svg=d3.select(eraSvg);svg.selectAll('*').remove();
-  const ax=H*.42,pad=10,cw=(W-2*pad)/DEC.length,maxN=Math.max(...byDec.map(a=>a.length));
+  const pad=10,cw=(W-2*pad)/DEC.length,maxN=Math.max(...byDec.map(a=>a.length));
+  const ax=narrow.matches?Math.min(H*.42,Math.max(14,Math.min(cw*.34,34))+cw*1.3+24):H*.42;
   const unit=(H-ax-64)/maxN;
   svg.append('line').attr('x1',pad).attr('x2',W-pad).attr('y1',ax).attr('y2',ax).attr('stroke','var(--ink)').attr('stroke-width',2);
   DEC.forEach(([a,b,lab],i)=>{
@@ -667,6 +674,10 @@ function cardBase(c){c.fillStyle='#13233a';c.fillRect(0,0,1080,1350);
   let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;c.fillStyle='rgba(255,246,239,.5)';
   for(let i=0;i<70;i++){c.beginPath();c.arc(r()*1080,r()*1120,1.5+r()*3.5,0,Math.PI*2);c.fill();}
   c.fillStyle='#7d1a28';c.fillRect(0,1150,1080,200);}
+const QR=["111111100011010000111001001111111", "100000100111011111101010001000001", "101110101100110010111110101011101", "101110101100001011001010101011101", "101110101001110101011101001011101", "100000101100111110101110001000001", "111111101010101010101010101111111", "000000001010101100011111100000000", "101111100101111101010010101111100", "110110010110100011011001001101101", "101001100001100110100010110010110", "001001011110001100011100100011110", "000011101001100001110011010011011", "100111000100111110111001001000111", "110100110100111000000110011011010", "111010001110011010101100011101100", "001010111100010001000011110110001", "001110010100100011110101001101101", "100011100100001101000010011110100", "000000011110011010000111110111110", "011110111010100010101010110011010", "100011000001111101111111101000001", "100101111001101110101110011000110", "101110001101001100110111110111111", "100110110111011101001010111111010", "000000001011010000010100100010101", "111111100100111100101001101010110", "100000101101011000100111100011110", "101110101000010100111000111111011", "101110101100011110111101110010111", "101110101100101000001110001100000", "100000100000101010001111000011100", "111111101000111001011001110100010"];
+function drawQR(c,x,y,size){const n=QR.length,q=4,m=size/(n+2*q);
+  c.fillStyle='#fff6ef';c.beginPath();c.roundRect?c.roundRect(x,y,size,size,14):c.rect(x,y,size,size);c.fill();
+  c.fillStyle='#13233a';QR.forEach((r,j)=>{for(let i=0;i<n;i++)if(r[i]==='1')c.fillRect(x+(i+q)*m,y+(j+q)*m,Math.ceil(m),Math.ceil(m));});}
 function makeCard(d,withElf=true){if(!d)return blankCard();
   const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');cardBase(c);
   c.textAlign='center';c.fillStyle='#f2c14e';c.font='800 30px Nunito, sans-serif';
@@ -682,7 +693,8 @@ function makeCard(d,withElf=true){if(!d)return blankCard();
   c.fillStyle='#13233a';c.fillText(tag,540,y+88);
   c.textAlign='left';c.fillStyle='#fff6ef';c.font='700 54px Caveat, cursive';c.fillText('Are all Christmas songs merry?',70,1232);
   c.font='600 27px Nunito, sans-serif';c.fillStyle='rgba(255,246,239,.88)';c.fillText(STORY_URL.replace('https://','').replace(/\/$/,''),70,1288);
-  if(withElf&&ELF.complete&&ELF.naturalWidth){const h=330,w=h*ELF.naturalWidth/ELF.naturalHeight;c.drawImage(ELF,1080-w-30,1340-h,w,h);}
+  drawQR(c,868,1160,180);
+  if(withElf&&ELF.complete&&ELF.naturalWidth){const h=290,w=h*ELF.naturalWidth/ELF.naturalHeight;c.drawImage(ELF,858-w,1342-h,w,h);}
   return cv;
 }
 function blankCard(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');cardBase(c);
@@ -692,16 +704,22 @@ function blankCard(){const cv=document.createElement('canvas');cv.width=1080;cv.
   c.textAlign='left';c.font='700 54px Caveat, cursive';c.fillText('Are all Christmas songs merry?',70,1232);return cv;}
 const cardURL=d=>{let cv=makeCard(d);try{return [cv,cv.toDataURL('image/png')]}catch(e){cv=makeCard(d,false);return [cv,cv.toDataURL('image/png')]}};
 let cardCanvas=null;
+const canShareFiles=(()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File([''],'t.png',{type:'image/png'})]}))}catch(e){return false}})();
 {const img=document.getElementById('card');img.src=makeCard(null).toDataURL('image/png');}
 function pick(q){cur=q;mb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===q));
   const ss=D.songs.filter(d=>d.m===q&&d!==last);const d=ss[Math.floor(Math.random()*ss.length)];last=d;
-  document.getElementById('pick').innerHTML=`<div class="song">${esc(d.t)}</div><p style="margin:.3em 0">${esc(d.a)} · ${esc(d.r)}</p><button class="listen" data-id="${esc(d.id)}" style="background:${C[d.m]};color:${d.m==='Merry'?'#1b1416':'#fff'}">Play the song</button> <a href="https://open.spotify.com/track/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">Open in Spotify</a><br><button id="again">Another ${NAME[q]} song</button><button id="dlbtn" ${dl?'':'hidden'}>Download card</button>`;
+  document.getElementById('pick').innerHTML=`<div class="song">${esc(d.t)}</div><p style="margin:.3em 0">${esc(d.a)} · ${esc(d.r)}</p><button class="listen" data-id="${esc(d.id)}" style="background:${C[d.m]};color:${d.m==='Merry'?'#1b1416':'#fff'}">Play the song</button> <a href="https://open.spotify.com/track/${encodeURIComponent(d.id)}" target="_blank" rel="noopener">Open in Spotify</a><br><button id="again">Another ${NAME[q]} song</button><button id="sharebtn" ${canShareFiles?'':'hidden'}>Share card</button><button id="dlbtn" ${dl?'':'hidden'}>Download card</button>`;
   document.getElementById('again').addEventListener('click',()=>pick(cur));
   document.querySelector('#pick .listen').addEventListener('click',e=>play(e.currentTarget.dataset.id));
-  document.getElementById('dlbtn').addEventListener('click',saveCard);
+  document.getElementById('dlbtn').addEventListener('click',saveCard);document.getElementById('sharebtn').addEventListener('click',()=>shareCard(d));
   let u;[cardCanvas,u]=cardURL(d);const img=document.getElementById('card');img.src=u;img.classList.remove('pop');void img.offsetWidth;img.classList.add('pop');
   document.getElementById('dlmsg').textContent=dl?'':'Press and hold, or right-click, the card to save it.';
 }
+function shareCard(d){if(!cardCanvas)return;const msg=document.getElementById('dlmsg');
+  cardCanvas.toBlob(b=>{const f=new File([b],'my-christmas-soul-song.png',{type:'image/png'});
+    const data={files:[f],title:'My Christmas soul song',text:`My Christmas soul song is ${d.t} by ${d.a}. Are all Christmas songs merry? Read the story: ${STORY_URL}`};
+    if(navigator.canShare&&navigator.canShare(data))navigator.share(data).then(()=>{msg.textContent=''}).catch(e=>{if(!e||e.name!=='AbortError')saveCard()});
+    else saveCard();},'image/png');}
 function saveCard(){if(!dl||!cardCanvas)return;const msg=document.getElementById('dlmsg');
   cardCanvas.toBlob(b=>{dl.save({filename:'my-christmas-soul-song.png',data:b}).then(()=>{msg.textContent='Card saved.'}).catch(e=>{msg.textContent=e&&e.code==='declined'?'Not saved.':'The card could not be saved here. Press and hold, or right-click, the card to save it.'})},'image/png');}
 mb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.q)});
